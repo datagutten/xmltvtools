@@ -5,6 +5,7 @@ namespace datagutten\xmltv\tools\build;
 
 
 use datagutten\xmltv\tools\data\BaseElement;
+use DateMalformedStringException;
 use DateTime;
 use SimpleXMLElement;
 
@@ -25,6 +26,12 @@ class programme
      */
     public $channel;
 
+    /**
+     * Format time for XMLTV
+     * @param mixed $time
+     * @return string Formatted time string
+     * @throws DateMalformedStringException Invalid datetime string
+     */
     public static function format_time(mixed $time): string
     {
         if (is_numeric($time))
@@ -37,6 +44,7 @@ class programme
      * programme constructor.
      * @param mixed $start Start time as unix timestamp
      * @param tv $tv TV class instance the program should be added to
+     * @throws DateMalformedStringException Invalid start time
      */
     public function __construct(mixed $start, tv $tv)
     {
@@ -46,6 +54,12 @@ class programme
         $this->default_lang = $tv->language;
     }
 
+    /**
+     * Program end time
+     * @param mixed $stop
+     * @return void
+     * @throws DateMalformedStringException Invalid datetime string
+     */
     public function stop(mixed $stop): void
     {
         $this->xml->addAttribute('stop', static::format_time($stop));
@@ -114,6 +128,7 @@ class programme
      * The date the programme or film was finished.  This will probably
      * be the same as the copyright date.
      * @param DateTime $date
+     * @throws DateMalformedStringException Invalid datetime string
      */
     public function date(mixed $date): void
     {

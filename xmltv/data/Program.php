@@ -6,6 +6,7 @@ namespace datagutten\xmltv\tools\data;
 use datagutten\dreambox\eit_parser;
 use datagutten\dreambox\exceptions\EitException;
 use datagutten\xmltv\tools\parse\parser;
+use DateException;
 use DateInterval;
 use DateTime;
 use DateTimeImmutable;
@@ -122,7 +123,7 @@ class Program extends BaseElement
             $program->end_obj = $program->start_obj->add(new DateInterval(sprintf('PT%dH%dM%dS', $eit['duration'][0], $eit['duration'][1], $eit['duration'][2])));
             $program->parseStartEnd();
         }
-        catch (Exception $e)
+        catch (DateException $e)
         {//Unable to parse time
         }
 

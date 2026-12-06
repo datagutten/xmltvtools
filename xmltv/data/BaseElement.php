@@ -3,11 +3,12 @@
 namespace datagutten\xmltv\tools\data;
 
 use datagutten\xmltv\tools\exceptions\XMLTVException;
+use DateException;
 use DateInterval;
+use DateMalformedStringException;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
-use Exception;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -65,7 +66,7 @@ abstract class BaseElement
             {
                 $this->start_obj = static::parseTime($start);
             }
-            catch (Exception $e)
+            catch (DateException $e)
             {
                 throw new XMLTVException('Unable to parse start time', $e->getCode(), $e);
             }
@@ -79,7 +80,7 @@ abstract class BaseElement
             {
                 $this->end_obj = static::parseTime($end);
             }
-            catch (Exception $e)
+            catch (DateException $e)
             {
                 throw new XMLTVException('Unable to parse end time', $e->getCode(), $e);
             }
@@ -116,31 +117,31 @@ abstract class BaseElement
             $this->duration = $this->duration_obj->s; //TODO: Check if this works with seconds above 60*/
     }
 
+    /**
+     * @param mixed $time Time to parse
+     * @param DateTimeZone|null $time_zone
+     * @throws DateMalformedStringException Invalid time string
+     * @return DateTimeImmutable
+     */
     public static function parseTime(mixed $time, ?DateTimeZone $time_zone = null): DateTimeImmutable
     {
-        try
+        if (is_numeric($time))
         {
-            if (is_numeric($time))
-            {
-                $date = new DateTimeImmutable(sprintf('@%d', $time));
-                if (!empty($time_zone))
-                    return $date->setTimezone($time_zone);
-                else
-                    return $date;
-            }
-            elseif (is_object($time))
-            {
-                if (get_class($time) == DateTimeImmutable::class)
-                    return $time;
-                elseif (get_class($time) == DateTime::class)
-                    return DateTimeImmutable::createFromMutable($time);
-            }
-            return new DateTimeImmutable($time, $time_zone);
+            $date = new DateTimeImmutable(sprintf('@%d', $time));
+            if (!empty($time_zone))
+                return $date->setTimezone($time_zone);
+            else
+                return $date;
         }
-        catch (Exception $e) //'DateMalformedStringException' is available starting with 8.3 PHP version
+        elseif (is_object($time))
         {
-            throw new InvalidArgumentException('Unable to parse time', $e->getCode(), $e);
+            if (get_class($time) == DateTimeImmutable::class)
+                return $time;
+            elseif (get_class($time) == DateTime::class)
+                return DateTimeImmutable::createFromMutable($time);
         }
+        return new DateTimeImmutable($time, $time_zone);
+
     }
 
     /**
