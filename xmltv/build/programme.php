@@ -65,7 +65,7 @@ class programme
         $this->xml->addAttribute('stop', static::format_time($stop));
     }
 
-    public function title(string $title, string $lang='')
+    public function title(string $title, string $lang=''): void
     {
         $title = str_replace('&', '&amp;', $title);
         $title = $this->xml->addChild('title', $title);
@@ -75,7 +75,7 @@ class programme
             $title->addAttribute('lang', $lang);
     }
 
-    public function sub_title(string $title, string $lang='')
+    public function sub_title(string $title, string $lang=''): void
     {
         $title = str_replace('&', '&amp;', $title);
         $title = $this->xml->addChild('sub-title', $title);
@@ -85,7 +85,7 @@ class programme
             $title->addAttribute('lang', $lang);
     }
 
-    public function description(string $description, $lang='')
+    public function description(string $description, $lang=''): void
     {
         $description=str_replace('&', '&amp;', $description);
         $desc=$this->xml->addChild('desc', $description);
@@ -101,7 +101,7 @@ class programme
      * @param int $total_episodes Total episodes
      * @param string $onscreen Season and episode formatted for screen
      */
-    public function series(int $episode, $season=0, $total_episodes=0, $onscreen='')
+    public function series(int $episode, int $season = 0, int $total_episodes = 0, string $onscreen = ''): void
     {
         $xmltv_ns='';
         if(!empty($season))
@@ -118,7 +118,7 @@ class programme
             $this->onscreen($onscreen);
     }
 
-    public function onscreen(string $onscreen)
+    public function onscreen(string $onscreen): void
     {
         $episode_num=$this->xml->addChild('episode-num', $onscreen);
         $episode_num->addAttribute('system', 'onscreen');
@@ -142,7 +142,7 @@ class programme
      * @param string $category Category name
      * @param ?string $lang Language code
      */
-    public function category(string $category, ?string $lang = null)
+    public function category(string $category, ?string $lang = null): void
     {
         $xml = $this->xml->addChild('category', $category);
         if (!empty($lang))
@@ -165,7 +165,7 @@ class programme
      * @param string $url URL
      * @param string $system System
      */
-    public function url(string $url, string $system)
+    public function url(string $url, string $system): void
     {
         $xml = $this->xml->addChild('url', $url);
         if (!empty($system))
@@ -176,7 +176,7 @@ class programme
      * Helper method to add IMDb URL
      * @param string $url IMDb URL or id
      */
-    public function url_imdb(string $url)
+    public function url_imdb(string $url): void
     {
         if (!str_starts_with($url, 'http'))
             $url = 'https://www.imdb.com/title/' . $url;

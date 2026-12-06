@@ -56,7 +56,7 @@ abstract class BaseElement
      * @param ?mixed $end End time string, timestamp or object
      * @throws DateMalformedStringException Unable to parse time
      */
-    public function parseStartEnd($start = null, $end = null)
+    public function parseStartEnd(mixed $start = null, mixed $end = null): void
     {
         if (!empty($start))
         {
@@ -80,7 +80,7 @@ abstract class BaseElement
     /**
      * Convert datetime objects to timestamp and string
      */
-    protected function convertTimes()
+    protected function convertTimes(): void
     {
         if (!empty($this->start_obj))
         {
@@ -133,7 +133,7 @@ abstract class BaseElement
      * @return void
      * @deprecated
      */
-    public function setStart($start)
+    public function setStart($start): void
     {
         $start_obj = new DateTimeImmutable();
         if (is_int($start))
@@ -144,7 +144,7 @@ abstract class BaseElement
      * Set duration and calculate end time if needed
      * @param int $duration
      */
-    public function setDuration(int $duration)
+    public function setDuration(int $duration): void
     {
         $this->duration_obj = new DateInterval(sprintf('PT%dS', $duration));
         if (empty($this->end_obj) && !empty($this->start_obj))
