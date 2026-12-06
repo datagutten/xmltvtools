@@ -3,6 +3,7 @@
 namespace datagutten\xmltv\tests\tools\common;
 
 use datagutten\xmltv\tools\data\BaseElement;
+use DateMalformedStringException;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -54,5 +55,11 @@ class parseTimeTest extends TestCase
         $time = BaseElement::parseTime($time_in);
         $this->assertSame($time_in, $time);
         $this->assertEquals('2026-03-22T11:00:21+01:00', $time->format('c'));
+    }
+
+    function testInvalidTime()
+    {
+        $this->expectException(DateMalformedStringException::class);
+        BaseElement::parseTime('xxx');
     }
 }
