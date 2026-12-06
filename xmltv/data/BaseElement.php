@@ -129,18 +129,6 @@ abstract class BaseElement
     }
 
     /**
-     * @param $start
-     * @return void
-     * @deprecated
-     */
-    public function setStart($start): void
-    {
-        $start_obj = new DateTimeImmutable();
-        if (is_int($start))
-            $start_obj->setTimestamp($start);
-    }
-
-    /**
      * Set duration and calculate end time if needed
      * @param int $duration
      */
