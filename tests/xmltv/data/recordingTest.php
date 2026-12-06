@@ -96,7 +96,7 @@ class recordingTest extends TestCase
         $test_file = files::path_join(__DIR__, '..', 'test_data', '20200605 0855 - Disney XD (N) - Phineas og Ferb x4.ts' );
         $recording = new Recording($test_file);
         $time = $recording->time();
-        $this->assertSame($time, '08:55-08:55');
+        $this->assertSame('08:55-08:55', $time);
     }
 
     public function testEitTime()
@@ -104,7 +104,7 @@ class recordingTest extends TestCase
         $test_file = files::path_join(__DIR__, '..', 'test_data', '20200605 0855 - Disney XD (N) - Phineas og Ferb x4.ts' );
         $recording = new Recording($test_file);
         $time = $recording->eitTime();
-        $this->assertSame($time, '10:00-10:29');
+        $this->assertSame('10:00-10:29', $time);
     }
 
     public function testDurationInvalidFile()
