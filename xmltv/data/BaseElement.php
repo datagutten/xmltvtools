@@ -2,8 +2,6 @@
 
 namespace datagutten\xmltv\tools\data;
 
-use datagutten\xmltv\tools\exceptions\XMLTVException;
-use DateException;
 use DateInterval;
 use DateMalformedStringException;
 use DateTime;
@@ -56,34 +54,20 @@ abstract class BaseElement
      * Arguments are optional if start_obj and end_obj properties is set
      * @param ?mixed $start Start time string, timestamp or object
      * @param ?mixed $end End time string, timestamp or object
-     * @throws XMLTVException Unable to parse time
+     * @throws DateMalformedStringException Unable to parse time
      */
     public function parseStartEnd($start = null, $end = null)
     {
         if (!empty($start))
         {
-            try
-            {
-                $this->start_obj = static::parseTime($start);
-            }
-            catch (DateException $e)
-            {
-                throw new XMLTVException('Unable to parse start time', $e->getCode(), $e);
-            }
+            $this->start_obj = static::parseTime($start);
         }
         elseif (!isset($this->start_obj))
             throw new InvalidArgumentException('start_obj must be set if start argument is not provided');
 
         if (!empty($end))
         {
-            try
-            {
-                $this->end_obj = static::parseTime($end);
-            }
-            catch (DateException $e)
-            {
-                throw new XMLTVException('Unable to parse end time', $e->getCode(), $e);
-            }
+            $this->end_obj = static::parseTime($end);
             $this->calcDuration();
         }
 
