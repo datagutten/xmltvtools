@@ -3,9 +3,11 @@
 namespace datagutten\xmltv\tools\data;
 
 use DateInterval;
+use DateMalformedIntervalStringException;
 use DateMalformedStringException;
 use DateTime;
 use DateTimeImmutable;
+use DateTimeInterface;
 use DateTimeZone;
 use InvalidArgumentException;
 use RuntimeException;
@@ -102,12 +104,12 @@ abstract class BaseElement
     }
 
     /**
-     * @param mixed $time Time to parse
+     * @param DateTimeInterface|string|int $time Time to parse
      * @param DateTimeZone|null $time_zone
-     * @throws DateMalformedStringException Invalid time string
      * @return DateTimeImmutable
+     * @throws DateMalformedStringException Invalid time string
      */
-    public static function parseTime(mixed $time, ?DateTimeZone $time_zone = null): DateTimeImmutable
+    public static function parseTime(DateTimeInterface|string|int $time, ?DateTimeZone $time_zone = null): DateTimeImmutable
     {
         if (is_numeric($time))
         {
@@ -131,6 +133,7 @@ abstract class BaseElement
     /**
      * Set duration and calculate end time if needed
      * @param int $duration
+     * @throws DateMalformedIntervalStringException
      */
     public function setDuration(int $duration): void
     {
